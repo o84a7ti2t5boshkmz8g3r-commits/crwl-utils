@@ -1,0 +1,57 @@
+version: 2
+project_name: crwl
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: crwl
+    main: ./cmd/crwl
+    binary: crwl
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: crwl
+    # No version in the name so install.sh can fetch a stable asset path
+    # (releases/latest/download/crwl_<os>_<arch>.tar.gz).
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  github:
+    owner: crwl-sh
+    name: crwl-cli
+  draft: false
+  prerelease: auto
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "^ci:"

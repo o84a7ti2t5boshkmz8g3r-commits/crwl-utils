@@ -1,0 +1,15 @@
+# Binaries
+/crwl
+/dist/
+*.out
+*.test
+
+# Go
+/vendor/
+
+# Local
+*.local.*
+.DS_Store
+
+# linter backup artifacts
+*.go.[0-9]*
